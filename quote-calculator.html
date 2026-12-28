@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, address=no">
+<title>Instant estimate (draft) | L&amp;M Highways</title>
+<!-- DRAFT FOR REVIEW, not part of the site yet: kept out of the nav and the
+     sitemap, and noindex so it stays out of search. The rates in the script
+     below are examples, NOT L&M's prices. To launch: put L&M's figures in
+     RATES, set RATES_CONFIRMED to true (this removes the notice, the rates
+     panel and the TEST label), then drop the noindex tag, change the page
+     title, and add the page to the nav and sitemap. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=43">
+<meta name="theme-color" content="#0A0A0B">
+<style>
+.q-draft{background:var(--bg-light);color:var(--fg-on-light);font-weight:600;padding:.9rem 0;margin-top:92px}
+.q-live #main{padding-top:92px}
+.q-hero{padding-block:clamp(2.2rem,5vw,4rem)}
+.q-hero .lede{margin-top:1rem}
+#plan{display:block;width:100%;max-height:62vh;background:#d9d7d0}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}
+.q-grid>*{min-width:0}
+.q-set{border:0;padding:0;margin:0 0 1.8rem;min-width:0}
+.q-set legend,.q-lab{display:block;padding:0;font-weight:700;margin-bottom:.6rem}
+.q-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.q-pick{position:relative}
+.q-pick input{position:absolute;opacity:0;inset:0}
+.q-pick span{display:flex;align-items:center;min-height:48px;padding:.6rem 1.1rem;border:1px solid var(--line-strong);font-weight:600;cursor:pointer}
+.q-pick input:checked+span{background:var(--white);color:var(--black)}
+.q-pick input:focus-visible+span,.q-chk input:focus-visible,.q-range:focus-visible,.q-rate input:focus-visible,summary:focus-visible{outline:3px solid #6aa5ff;outline-offset:3px}
+.q-range{width:100%;height:44px;margin:0 0 .6rem;accent-color:#fff}
+.q-chk{display:flex;align-items:center;gap:.8rem;min-height:46px;cursor:pointer}
+.q-chk input{width:22px;height:22px;flex:none;accent-color:#fff}
+#price{font-family:var(--font-display);font-weight:900;font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.05;letter-spacing:-.02em;margin:.8rem 0 1.4rem}
+.q-lines li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-top:1px solid var(--line)}
+.q-lines b{flex:none;font-variant-numeric:tabular-nums}
+.q-note{color:var(--fg-muted);font-size:.95rem;margin-top:.9rem;max-width:60ch}
+.q-sum{white-space:pre-line;border:1px solid var(--line);padding:1.4rem;margin-top:1rem;overflow-wrap:anywhere}
+.q-setup summary{font-family:var(--font-display);font-weight:800;font-size:1.4rem;cursor:pointer;min-height:44px}
+.q-rate{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:.6rem;align-items:center;margin-bottom:.6rem;max-width:620px}
+.q-rate input{width:100%;min-height:46px;padding:.5rem .7rem;background:#fff;color:#0b0b0c;border:1px solid var(--line-on-light-strong);border-radius:0}
+.q-setup .q-chk input{accent-color:#000}
+#quoteForm .btn{margin-top:.8rem}
+.q-btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+@media(max-width:800px){.q-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="L&amp;M Highways — Home">
+      <img src="assets/logo-lockup-white.png" alt="L&amp;M Highways" width="796" height="268" decoding="async">
+    </a>
+    <nav class="nav-primary" aria-label="Primary">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="sectors.html">Sectors</a>
+      <a href="our-work.html">Our Work</a>
+      <a href="faqs.html">FAQs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="tel" href="tel:+441638493555">01638 493555</a>
+      <a class="btn" href="contact.html">Get a quote <span class="arrow">→</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile" id="navToggle">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-mobile" id="navMobile">
+  <div class="nav-mobile-bar">
+    <button class="nav-mobile-close" id="navClose">Close ✕</button>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="sectors.html">Sectors</a></li>
+    <li><a href="our-work.html">Our Work</a></li>
+    <li><a href="faqs.html">FAQs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a class="btn nav-mobile-cta" href="contact.html">Get a quote <span class="arrow">→</span></a>
+  <div class="nav-mobile-foot">
+    <div class="nav-foot-contacts">
+      <a class="nav-foot-item" href="tel:+447828092825">
+        <span class="nav-foot-lbl">Mobile</span>07828 092825
+      </a>
+      <a class="nav-foot-item" href="tel:+441638493555">
+        <span class="nav-foot-lbl">Office</span>01638 493555
+      </a>
+    </div>
+    <a class="nav-foot-item" href="contact.html">
+      <span class="nav-foot-lbl">Email</span>Send us a message
+    </a>
+    <address class="nav-foot-addr">
+      <span class="nav-foot-lbl">Registered address</span>
+      Willow House, 46 St Andrews Street, Mildenhall, Bury St Edmunds, Suffolk, IP28 7HB
+    </address>
+  </div>
+</div>
+
+<main id="main">
+
+  <div class="q-draft" data-review><div class="container">Preview: these are example prices, not L&amp;M's rates.</div></div>
+
+  <section class="q-hero"><div class="container">
+    <h1 class="h-xl">What will your new surface cost?</h1>
+    <p class="lede">Set the size, choose a finish and see a guide price straight away.</p>
+  </div></section>
+
+  <svg id="plan" viewBox="0 0 1000 380" role="img" aria-label="Plan of your new surface, drawn to scale"></svg>
+
+  <section class="section section--tight"><div class="container q-grid">
+    <div>
+      <fieldset class="q-set"><legend>What are you having done?</legend><div class="q-row" id="jobs"></div></fieldset>
+      <label class="q-lab" for="len">Length: <output id="lenO"></output></label>
+      <input class="q-range" type="range" id="len" min="2" max="40" step="0.5" value="10">
+      <label class="q-lab" for="wid">Width: <output id="widO"></output></label>
+      <input class="q-range" type="range" id="wid" min="1" max="15" step="0.5" value="5">
+      <fieldset class="q-set" style="margin-top:1rem"><legend>Finish</legend><div class="q-row" id="mats"></div></fieldset>
+      <fieldset class="q-set"><legend>Extras</legend><div id="exs"></div></fieldset>
+    </div>
+    <div>
+      <h2 class="h-lg">Your guide price</h2>
+      <p id="price" aria-live="polite"></p>
+      <ul class="q-lines" id="lines"></ul>
+      <p class="q-note" id="vatNote"></p>
+      <p class="q-note">Your fixed, itemised quote follows a free site visit.</p>
+    </div>
+  </div></section>
+
+  <section class="section section--tight section--alt"><div class="container q-grid">
+    <div>
+      <h2 class="h-lg" style="margin-bottom:1.4rem">Book your free site visit</h2>
+      <!-- Same Web3Forms key and same js/main.js handler as contact.html.
+           The hidden estimate fields are filled in by the script below. -->
+      <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="600c6a2a-428d-4b1a-ba4c-57b81bb87954">
+        <input type="hidden" name="subject" id="h-subject" value="TEST: estimate calculator enquiry">
+        <input type="hidden" name="from_name" value="L&amp;M Highways website">
+        <input type="hidden" name="form" value="Estimate calculator">
+        <input type="hidden" name="job" id="h-job"><input type="hidden" name="size" id="h-size">
+        <input type="hidden" name="finish" id="h-finish"><input type="hidden" name="extras" id="h-extras">
+        <input type="hidden" name="guide_price" id="h-price">
+        <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1"></div>
+        <div class="field-row">
+          <div class="field"><input placeholder=" " type="text" id="name" name="name" required autocomplete="name"><label for="name">Full name</label></div>
+          <div class="field"><input placeholder=" " type="tel" id="phone" name="phone" required autocomplete="tel"><label for="phone">Phone number</label></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><input placeholder=" " type="email" id="email" name="email" required autocomplete="email"><label for="email">Email address</label></div>
+          <div class="field"><input placeholder=" " type="text" id="postcode" name="postcode" required autocomplete="postal-code"><label for="postcode">Site postcode</label></div>
+        </div>
+        <button type="submit" class="btn">Request a visit <span class="arrow">→</span></button>
+        <p class="form-note" id="formStatus" role="status" aria-live="polite">This sends a test enquiry to L&amp;M's inbox.</p>
+      </form>
+    </div>
+    <div>
+      <h2 class="h-lg">Sent with your enquiry</h2>
+      <p class="q-sum" id="sum"></p>
+    </div>
+  </div></section>
+
+  <section class="section section--tight section--paper" data-review><div class="container">
+    <details class="q-setup"><summary>For L&amp;M: try your own rates</summary>
+      <p class="text-body" style="margin:1rem 0 1.4rem">Change any figure and the guide price updates. Changes stay in this browser only, so copy them and send them back when you're happy.</p>
+      <div class="q-rate"><b>Rate, before VAT</b><b>Low £</b><b>High £</b></div>
+      <div id="rates"></div>
+      <label class="q-chk"><input type="checkbox" id="vat"> Show prices with 20% VAT included</label>
+      <div class="q-btns"><button type="button" class="btn" id="copy">Copy my rates</button><button type="button" class="btn btn--outline" id="reset">Restore examples</button></div>
+      <p class="text-body" id="copied" role="status" style="margin-top:1rem;white-space:pre-line"></p>
+    </details>
+  </div></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-lockup-white.png" alt="L&amp;M Highways" width="796" height="268" decoding="async">
+        <p>Professional surfacing contractor undertaking all aspects of asphalt paving. Commercial &amp; domestic. Precision, delivered on time, every time.</p>
+        <a class="footer-social" href="https://www.facebook.com/share/14ts2NsNeUf/" target="_blank" rel="noopener" aria-label="L&amp;M Highways on Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+          <span>Follow us on Facebook</span>
+        </a>
+        <div class="footer-accred">
+          <span class="footer-accred-lbl">Proud to be registered with</span>
+          <img src="assets/avetta-logo.svg" alt="Avetta" width="196" height="30" decoding="async">
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2>Sitemap</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="sectors.html">Sectors</a></li>
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="services.html#commercial">Commercial Surfacing</a></li>
+          <li><a href="services.html#domestic">Domestic Driveways</a></li>
+          <li><a href="services.html#highways">Road &amp; Highway Works</a></li>
+          <li><a href="services.html#domestic">Resin &amp; Repairs</a></li>
+          <li><a href="services.html#specialist">Specialist Services</a></li>
+          <li><a href="services.html#hire">Plant &amp; Labour Hire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><span class="footer-lbl">Mobile:</span> <a href="tel:+447828092825">07828 092825</a></li>
+          <li><span class="footer-lbl">Office:</span> <a href="tel:+441638493555">01638 493555</a></li>
+          <li><span class="footer-lbl">Email:</span> <a href="contact.html">send us a message</a></li>
+          <li>Willow House, 46 St Andrews Street<br>Mildenhall, Bury St Edmunds<br>Suffolk, IP28 7HB</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <img class="footer-shape" src="assets/shape.png" alt="" aria-hidden="true" width="2846" height="89" decoding="async">
+  <div class="container footer-bottom">
+    <div class="footer-legal">
+      <span>© <span id="year">2026</span> L &amp; M Highways Limited. All rights reserved.</span>
+      <span>L &amp; M Highways Limited is a company registered in England and Wales under company number <a href="https://find-and-update.company-information.service.gov.uk/company/15079120" target="_blank" rel="noopener">15079120</a>. Registered office: Willow House, 46 St Andrews Street, Mildenhall, Bury St Edmunds, Suffolk, IP28 7HB.</span>
+    </div>
+    <div class="legal-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="faqs.html">FAQs</a>
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-fab" href="https://wa.me/447828092825?text=Hi%2C%20I%27d%20like%20a%20quote%20from%20L%26M%20Highways" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <img src="assets/whatsapp.png" alt="" aria-hidden="true" width="212" height="212" decoding="async">
+</a>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  // Flip to true once RATES holds L&M's own figures.
+  var RATES_CONFIRMED = false;
+  // EXAMPLE RATES, before VAT: [label, unit, low, high]. Replace with L&M's own.
+  var RATES = {
+    tarmac: ["Tarmac", "per m²", 45, 70],
+    resin:  ["Resin bound", "per m²", 65, 95],
+    dig:    ["Dig out and new base", "per m²", 30, 50],
+    edge:   ["Block paved border", "per m", 25, 40],
+    drain:  ["Drainage channel", "per m", 60, 95],
+    tight:  ["Limited access for machinery", "% extra", 10, 15],
+    min:    ["Minimum job", "£ total", 1500, 2000]
+  };
+  var JOBS = { drive: "Driveway", path: "Patio or pathway", road: "Private road" };
+  var MATS = ["tarmac", "resin"], EXTRAS = ["dig", "edge", "drain", "tight"];
+  var q = { job: "drive", mat: "tarmac", ex: { dig: true, edge: true } }, cfg;
+  function fresh() { var r = {}; Object.keys(RATES).forEach(function (k) { r[k] = RATES[k].slice(2); }); return { r: r, vat: true }; }
+  cfg = fresh();
+  if (!RATES_CONFIRMED) try {
+    var saved = JSON.parse(localStorage.getItem("lmEstimateRates"));
+    if (saved && saved.r) { Object.keys(cfg.r).forEach(function (k) { if (saved.r[k]) { cfg.r[k] = saved.r[k]; } }); cfg.vat = !!saved.vat; }
+  } catch (e) {}
+
+  function gbp(n) { return "£" + Math.round(n).toLocaleString("en-GB"); }
+  function r50(n) { return gbp(Math.round(n / 50) * 50); }
+
+  function calc() {
+    var L = +$("len").value, W = +$("wid").value, area = L * W, lines = [], t = [0, 0];
+    var qty = { dig: area, edge: 2 * (L + W), drain: W };
+    function add(label, v) { lines.push([label, v]); t = [t[0] + v[0], t[1] + v[1]]; }
+    add(RATES[q.mat][0] + ", " + area + " m²", cfg.r[q.mat].map(function (v) { return v * area; }));
+    ["dig", "edge", "drain"].forEach(function (k) { if (q.ex[k]) { add(RATES[k][0], cfg.r[k].map(function (v) { return v * qty[k]; })); } });
+    if (q.ex.tight) { add(RATES.tight[0], t.map(function (v, i) { return v * cfg.r.tight[i] / 100; })); }
+    var up = t.map(function (v, i) { return Math.max(0, cfg.r.min[i] - v); });
+    if (up[0] || up[1]) { add("Minimum job charge", up); }
+    if (cfg.vat) { add("VAT at 20%", t.map(function (v) { return v * 0.2; })); }
+    return { L: L, W: W, area: area, lines: lines, price: r50(t[0]) + " to " + r50(t[1]) };
+  }
+
+  var FILL = {
+    tarmac: '<rect width=".6" height=".6" fill="#2b2b2e"/><g fill="#4a4a4e"><circle cx=".1" cy=".15" r=".03"/><circle cx=".42" cy=".3" r=".03"/><circle cx=".22" cy=".5" r=".025"/></g>',
+    resin: '<rect width=".6" height=".6" fill="#c3a071"/><g fill="#9b7547"><circle cx=".1" cy=".12" r=".035"/><circle cx=".4" cy=".25" r=".04"/><circle cx=".2" cy=".45" r=".035"/></g><g fill="#e6cfa6"><circle cx=".28" cy=".08" r=".04"/><circle cx=".5" cy=".5" r=".035"/><circle cx=".07" cy=".32" r=".03"/></g>'
+  };
+  function draw(c) {
+    var s = Math.min(760 / c.L, 260 / c.W), w = c.L * s, h = c.W * s, x = 500 - w / 2, y = 205 - h / 2, i, out = "";
+    out += '<defs><pattern id="pt" width=".6" height=".6" patternUnits="userSpaceOnUse" patternTransform="translate(' + x + " " + y + ") scale(" + s + ')">' + FILL[q.mat] + "</pattern>" +
+      '<pattern id="bk" width=".2" height=".2" patternUnits="userSpaceOnUse" patternTransform="translate(' + x + " " + y + ") scale(" + s + ')"><rect width=".2" height=".2" fill="#5d2f24"/><rect x=".01" y=".01" width=".18" height=".18" fill="#9c5040"/></pattern></defs>';
+    [[40, 60, 46], [105, 25, 28], [955, 345, 50], [890, 372, 26], [945, 40, 32], [40, 345, 30]].forEach(function (b) {
+      out += '<circle cx="' + (b[0] + 5) + '" cy="' + (b[1] + 7) + '" r="' + b[2] + '" fill="#aeaca3"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#8d9284"/><circle cx="' + (b[0] - b[2] / 4) + '" cy="' + (b[1] - b[2] / 4) + '" r="' + b[2] * 0.55 + '" fill="#a3a899"/>';
+    });
+    out += '<rect x="' + (x + 6) + '" y="' + (y + 8) + '" width="' + w + '" height="' + h + '" fill="#aeaca3"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + (q.ex.edge ? "bk" : "pt") + ')"/>';
+    if (q.ex.edge) { i = 0.2 * s; out += '<rect x="' + (x + i) + '" y="' + (y + i) + '" width="' + (w - 2 * i) + '" height="' + (h - 2 * i) + '" fill="url(#pt)"/>'; }
+    if (q.ex.drain) { out += '<rect x="' + x + '" y="' + y + '" width="' + 0.2 * s + '" height="' + h + '" fill="#c9ced0"/><path d="M' + (x + 0.1 * s) + " " + y + "v" + h + '" stroke="#30383c" stroke-width="' + 0.12 * s + '" stroke-dasharray="3 4"/>'; }
+    if (q.job !== "path" && c.L >= 5 && c.W >= 2.3) {
+      out += '<g transform="translate(' + (500 - 2.2 * s) + " " + (205 - 0.9 * s) + ") scale(" + s + ')"><rect x=".08" y=".1" width="4.4" height="1.8" rx=".45" fill="#0006"/><rect width="4.4" height="1.8" rx=".45" fill="#f4f5f5"/><path d="M1.15.2Q.95.9 1.15 1.6L1.6 1.45V.35zM3.75.25Q3.95.9 3.75 1.55L3.3 1.42V.38z" fill="#2b3a45"/><path d="M1.75.14h1.4l.1.13H1.65zM1.75 1.66h1.4l.1-.13H1.65z" fill="#2b3a45"/></g>';
+    }
+    [[500, y - 24, c.L], [Math.max(52, x - 56), 205, c.W]].forEach(function (l) {
+      out += '<rect x="' + (l[0] - 48) + '" y="' + (l[1] - 19) + '" width="96" height="36" fill="#0b0b0c"/><text x="' + l[0] + '" y="' + (l[1] + 7) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">' + l[2] + " m</text>";
+    });
+    $("plan").innerHTML = out;
+  }
+
+  function show() {
+    var c = calc(), ex = EXTRAS.filter(function (k) { return q.ex[k]; }).map(function (k) { return RATES[k][0]; }).join(", ") || "None";
+    var size = c.L + " × " + c.W + " m (" + c.area + " m²)";
+    $("lenO").textContent = c.L + " m"; $("widO").textContent = c.W + " m";
+    $("price").textContent = c.price;
+    $("lines").innerHTML = c.lines.map(function (l) { return "<li><span>" + l[0] + "</span><b>" + gbp(l[1][0]) + "–" + gbp(l[1][1]) + "</b></li>"; }).join("");
+    $("vatNote").textContent = cfg.vat ? "Guide price includes VAT." : "Guide price is before VAT.";
+    $("h-job").value = JOBS[q.job]; $("h-size").value = size; $("h-finish").value = RATES[q.mat][0]; $("h-extras").value = ex;
+    $("h-price").value = c.price + (cfg.vat ? " inc VAT" : " before VAT");
+    $("sum").textContent = "Job: " + JOBS[q.job] + "\nSize: " + size + "\nFinish: " + RATES[q.mat][0] + "\nExtras: " + ex + "\nGuide price shown: " + $("h-price").value;
+    draw(c);
+  }
+  function save() { try { localStorage.setItem("lmEstimateRates", JSON.stringify(cfg)); } catch (e) {} show(); }
+  function pick(name, key, label, on) { return '<label class="q-pick"><input type="radio" name="' + name + '" id="' + name + "-" + key + '" value="' + key + '"' + (on ? " checked" : "") + "><span>" + label + "</span></label>"; }
+  function fill() {
+    $("rates").innerHTML = Object.keys(RATES).map(function (k) {
+      return '<div class="q-rate"><span>' + RATES[k][0] + ", " + RATES[k][1] + "</span>" + [0, 1].map(function (i) {
+        return '<input type="number" min="0" step="any" data-k="' + k + '" data-i="' + i + '" id="r-' + k + "-" + i + '" value="' + (+cfg.r[k][i] || 0) + '" aria-label="' + RATES[k][0] + (i ? ", high" : ", low") + '">';
+      }).join("") + "</div>";
+    }).join("");
+    $("vat").checked = cfg.vat;
+  }
+
+  $("jobs").innerHTML = Object.keys(JOBS).map(function (k) { return pick("job", k, JOBS[k], q.job === k); }).join("");
+  $("mats").innerHTML = MATS.map(function (k) { return pick("mat", k, RATES[k][0], q.mat === k); }).join("");
+  $("exs").innerHTML = EXTRAS.map(function (k) { return '<label class="q-chk"><input type="checkbox" id="ex-' + k + '" value="' + k + '"' + (q.ex[k] ? " checked" : "") + "> " + RATES[k][0] + "</label>"; }).join("");
+  $("jobs").addEventListener("change", function (e) { q.job = e.target.value; show(); });
+  $("mats").addEventListener("change", function (e) { q.mat = e.target.value; show(); });
+  $("exs").addEventListener("change", function (e) { q.ex[e.target.value] = e.target.checked; show(); });
+  $("len").addEventListener("input", show); $("wid").addEventListener("input", show);
+  $("rates").addEventListener("input", function (e) { cfg.r[e.target.dataset.k][+e.target.dataset.i] = Math.max(0, +e.target.value || 0); save(); });
+  $("vat").addEventListener("change", function () { cfg.vat = this.checked; save(); });
+  $("reset").addEventListener("click", function () { cfg = fresh(); fill(); save(); });
+  $("copy").addEventListener("click", function () {
+    var text = "L&M estimate rates\n" + Object.keys(RATES).map(function (k) { return RATES[k][0] + " (" + RATES[k][1] + "): " + cfg.r[k][0] + " to " + cfg.r[k][1]; }).join("\n") + "\nVAT included in prices: " + (cfg.vat ? "yes" : "no");
+    var fallback = function () { $("copied").textContent = "Copy this text:\n" + text; };
+    if (!navigator.clipboard) { fallback(); return; }
+    navigator.clipboard.writeText(text).then(function () { $("copied").textContent = "Copied. Paste it into a text or email."; }, fallback);
+  });
+  if (RATES_CONFIRMED) {
+    document.body.classList.add("q-live");
+    document.querySelectorAll("[data-review]").forEach(function (el) { el.remove(); });
+    $("h-subject").value = "Website enquiry — estimate calculator";
+    $("formStatus").textContent = "We'll get back to you within one working day.";
+  } else { fill(); }
+  show();
+})();
+</script>
+</body>
+</html>
