@@ -8,7 +8,7 @@
 <!-- DRAFT FOR REVIEW, not part of the site yet: kept out of the nav and the
      sitemap, and noindex so it stays out of search. The rates in the script
      below are examples, NOT L&M's prices. To launch: move this file out of /test/, put L&M's figures in
-     RATES, set RATES_CONFIRMED to true (this removes the notice, the rates
+     RATES, set RATES_CONFIRMED to true (this removes the rates
      panel and the TEST label), then drop the noindex tag, change the page
      title, and add the page to the nav and sitemap. -->
 <meta name="robots" content="noindex, nofollow">
@@ -18,8 +18,7 @@
 <link rel="stylesheet" href="/css/style.css?v=43">
 <meta name="theme-color" content="#0A0A0B">
 <style>
-.q-draft{background:var(--bg-light);color:var(--fg-on-light);font-weight:600;padding:.9rem 0;margin-top:92px}
-.q-live #main{padding-top:92px}
+#main{padding-top:92px}
 .q-hero{padding-block:clamp(2.2rem,5vw,4rem)}
 .q-hero .lede{margin-top:1rem}
 #plan{display:block;width:100%;max-height:62vh;background:#d9d7d0}
@@ -110,8 +109,6 @@
 </div>
 
 <main id="main">
-
-  <div class="q-draft" data-review><div class="container">Preview: these are example prices, not L&amp;M's rates.</div></div>
 
   <section class="q-hero"><div class="container">
     <h1 class="h-xl">What will your new surface cost?</h1>
@@ -356,7 +353,6 @@
     navigator.clipboard.writeText(text).then(function () { $("copied").textContent = "Copied. Paste it into a text or email."; }, fallback);
   });
   if (RATES_CONFIRMED) {
-    document.body.classList.add("q-live");
     document.querySelectorAll("[data-review]").forEach(function (el) { el.remove(); });
     $("h-subject").value = "Website enquiry — estimate calculator";
     $("formStatus").textContent = "We'll get back to you within one working day.";
